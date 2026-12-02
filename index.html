@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albert Roque | Teologia &amp; Escola do Caminho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0e0e0c;
+            --bg-card: #161613;
+            --off-white: #ece8dc;
+            --text-muted: #a6a296;
+            --gold: #d4af37;
+            --gold-hover: #b8952a;
+            --border-subtle: rgba(236, 232, 220, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--off-white);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        /* Moldura editorial no estilo Caderno de Reflexões */
+        .editorial-frame {
+            width: 100%;
+            max-width: 460px;
+            border: 1px solid rgba(236, 232, 220, 0.25);
+            padding: 6px;
+        }
+
+        .editorial-inner {
+            border: 1px solid rgba(236, 232, 220, 0.14);
+            padding: 36px 24px 28px;
+            background: linear-gradient(180deg, #131310 0%, var(--bg-dark) 100%);
+        }
+
+        /* Cabeçalho */
+        .profile {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .monogram {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'EB Garamond', serif;
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+            color: var(--off-white);
+            background-color: #191814;
+        }
+
+        .profile-photo {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .profile h1 {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            color: var(--off-white);
+            margin-bottom: 4px;
+        }
+
+        .handle {
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .tagline {
+            font-family: 'EB Garamond', serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        /* Cards de Link */
+        .links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .link-card {
+            display: block;
+            text-decoration: none;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 22px 20px;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+            background-color: #1b1a15;
+        }
+
+        .link-card.featured {
+            border-color: rgba(212, 175, 55, 0.55);
+            background: linear-gradient(180deg, #1b1912 0%, var(--bg-card) 100%);
+        }
+
+        .card-eyebrow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            background-color: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--off-white);
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            letter-spacing: 0.5px;
+        }
+
+        .link-card h2 {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--off-white);
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .link-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .card-details {
+            list-style: none;
+            margin-bottom: 18px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(236, 232, 220, 0.08);
+        }
+
+        .card-details li {
+            font-size: 0.8rem;
+            color: var(--off-white);
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .card-details li::before {
+            content: "◇ ";
+            color: var(--gold);
+            font-size: 0.72rem;
+        }
+
+        .cta-btn {
+            display: block;
+            text-align: center;
+            padding: 12px 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .cta-primary {
+            background-color: var(--gold);
+            color: #0e0e0c;
+        }
+
+        .link-card:hover .cta-primary {
+            background-color: var(--gold-hover);
+        }
+
+        .cta-secondary {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background-color: transparent;
+        }
+
+        .link-card:hover .cta-secondary {
+            background-color: var(--gold);
+            color: #0e0e0c;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="editorial-frame">
+        <div class="editorial-inner">
+
+            <header class="profile">
+                <!-- Se quiser usar sua foto, suba o arquivo no repositório, apague a linha da div "monogram" e remova os sinais de comentário da tag img abaixo -->
+                <!-- <img src="foto-perfil.jpg" alt="Albert Roque" class="profile-photo"> -->
+                <div class="monogram">AR</div>
+
+                <h1>Albert Roque</h1>
+                <span class="handle">@albertroque_</span>
+                <p class="tagline">Não existe vida cristã autêntica sem conhecimento bíblico.</p>
+            </header>
+
+            <section class="links-stack">
+
+                <!-- LINK 1: PRODUTO DE ENTRADA (DIRETO PARA O CHECKOUT) -->
+                <a href="COLOQUE_AQUI_O_LINK_DO_CHECKOUT" class="link-card featured">
+                    <div class="card-eyebrow">
+                        <span>Comece por aqui</span>
+                        <span class="price-tag">R$ 27,00</span>
+                    </div>
+                    <h2>Lendo a Bíblia Sem Medo</h2>
+                    <p>Uma oficina prática e direta para destravar sua leitura das Escrituras sem distorcer o texto.</p>
+                    <ul class="card-details">
+                        <li>2 aulas práticas de regras de interpretação bíblica</li>
+                        <li>Bônus: gravação de mentoria sobre exegese e hermenêutica</li>
+                        <li>Acesso imediato para assistir no seu ritmo</li>
+                    </ul>
+                    <span class="cta-btn cta-primary">Garantir acesso imediato →</span>
+                </a>
+
+                <!-- LINK 2: FORMAÇÃO COMPLETA (PÁGINA DA ESCOLA DO CAMINHO) -->
+                <a href="https://albertroque-tech.github.io/escola-do-caminho-formacao/" class="link-card">
+                    <div class="card-eyebrow">
+                        <span>Formação Completa</span>
+                    </div>
+                    <h2>Mentoria Escola do Caminho</h2>
+                    <p>Para quem quer sair do raso com um mapa teológico estruturado e caminhar acompanhado.</p>
+                    <ul class="card-details">
+                        <li>3 trilhas completas (Teologia, Pregação e Ensino)</li>
+                        <li>Mentorias ao vivo mensais e suporte no WhatsApp</li>
+                    </ul>
+                    <span class="cta-btn cta-secondary">Conhecer a formação →</span>
+                </a>
+
+            </section>
+
+            <footer>
+                Escola do Caminho &middot; Teologia &amp; Formação
+            </footer>
+
+        </div>
+    </main>
+
+</body>
+</html>
